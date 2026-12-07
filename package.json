@@ -38,7 +38,6 @@
     "@tsconfig/node26": "26.0.2",
     "@tsconfig/recommended": "1.0.14",
     "@types/eslint": "9.6.1",
-    "@types/eslint-config-prettier": "6.11.3",
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
