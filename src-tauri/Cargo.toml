@@ -30,7 +30,7 @@ tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
 tokio = "=1.54.1"
 uuid = { version = "=1.29.3", features = ["v4"] }
 pelcodrs = { version = "=0.2.1", optional = true }
-deku = { version = "=0.20.3", optional = true }
+deku = { version = "=0.21.0", optional = true }
 
 [dev-dependencies]
 tauri = { version = "=2.13.0", features = ["test"] }
