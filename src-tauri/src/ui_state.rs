@@ -538,7 +538,8 @@ mod tests {
             .unwrap();
         tauri_specta::Builder::new()
             .events(tauri_specta::collect_events![UIStateEvent])
-            .mount_events(&app);
+            .mount_events(&app)
+            .unwrap();
         app
     }
 
