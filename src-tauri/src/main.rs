@@ -60,20 +60,17 @@ fn open_settings_window(app: &tauri::AppHandle) -> Result<()> {
 // This command MUST be async as per Tauri's documentation at
 // https://tauri.app/v1/guides/features/multiwindow#create-a-window-using-an-apphandle-instance
 #[tauri::command]
-#[specta::specta]
 async fn open_settings(app: tauri::AppHandle) -> Result<()> {
     let _ = with_ui_emit(&app, |ui| ui.refresh_ports());
     open_settings_window(&app)
 }
 
 #[tauri::command]
-#[specta::specta]
 fn get_state(app: tauri::AppHandle) -> Result<UIStateEvent> {
     with_ui(&app, |ui| Ok(UIStateEvent::from(&*ui)))
 }
 
 #[tauri::command]
-#[specta::specta]
 async fn set_port(app: tauri::AppHandle, port_name: Option<&str>) -> Result<()> {
     debug!("Port name: {port_name:?}");
 
@@ -83,7 +80,6 @@ async fn set_port(app: tauri::AppHandle, port_name: Option<&str>) -> Result<()> 
 }
 
 /*#[tauri::command]
-#[specta::specta]
 fn camera_power(app_handle: tauri::AppHandle, power: bool) {
     debug!("Power: {:?}", power);
 
@@ -103,7 +99,6 @@ fn camera_power(app_handle: tauri::AppHandle, power: bool) {
 }*/
 
 /*#[tauri::command]
-#[specta::specta]
 fn autofocus(app_handle: tauri::AppHandle, autofocus: bool) {
     with_ui_state_status(
         &app_handle,
@@ -117,7 +112,6 @@ fn autofocus(app_handle: tauri::AppHandle, autofocus: bool) {
 }*/
 
 #[tauri::command]
-#[specta::specta]
 async fn go_to_preset(app: tauri::AppHandle, preset: u8, name: &str) -> Result<()> {
     debug!("Go To Preset: {}", preset);
 
@@ -127,7 +121,6 @@ async fn go_to_preset(app: tauri::AppHandle, preset: u8, name: &str) -> Result<(
 }
 
 #[tauri::command]
-#[specta::specta]
 async fn set_preset(app: tauri::AppHandle, preset: u8, name: &str) -> Result<()> {
     debug!("Set Preset: {}", preset);
 
@@ -137,7 +130,6 @@ async fn set_preset(app: tauri::AppHandle, preset: u8, name: &str) -> Result<()>
 }
 
 #[tauri::command]
-#[specta::specta]
 async fn move_camera(app: tauri::AppHandle, direction: Direction) -> Result<String> {
     debug!("Direction: {}", direction);
     with_ui(&app, |ui| {
@@ -146,20 +138,17 @@ async fn move_camera(app: tauri::AppHandle, direction: Direction) -> Result<Stri
 }
 
 #[tauri::command]
-#[specta::specta]
 async fn zoom(app: tauri::AppHandle, direction: Zoom) -> Result<String> {
     debug!("Zoom: {}", direction);
     with_ui(&app, |ui| ui.start_motion(|camera| camera.zoom(direction)))
 }
 
 #[tauri::command]
-#[specta::specta]
 async fn stop_motion(app: tauri::AppHandle, token: &str) -> Result<()> {
     stop_ui_state_motion(&app, token).await
 }
 
 #[tauri::command]
-#[specta::specta]
 fn refresh_ports(app: tauri::AppHandle) {
     debug!("Refreshing ports");
 
@@ -271,7 +260,7 @@ fn main() {
             _ => {}
         })
         .setup(move |app| {
-            specta_builder.mount_events(app);
+            specta_builder.mount_events(app)?;
 
             let handle = app.handle().clone();
 
