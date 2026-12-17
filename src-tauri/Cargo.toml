@@ -27,7 +27,7 @@ pretty_env_logger = "=0.6.0"
 specta = "=2.0.0-rc.29"
 specta-typescript = "=0.0.16"
 tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
-tokio = "=1.54.1"
+tokio = "=1.54.2"
 uuid = { version = "=1.29.3", features = ["v4"] }
 pelcodrs = { version = "=0.2.1", optional = true }
 deku = { version = "=0.20.3", optional = true }
