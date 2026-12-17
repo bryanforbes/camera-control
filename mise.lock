@@ -3,9 +3,9 @@
 lockfile_version = 4
 
 [[tools."cargo:tauri-cli"]]
-version = "2.13.0"
+version = "2.13.1"
 backend = "cargo:tauri-cli"
-specifiers = ["2.13.0"]
+specifiers = ["2.13.1"]
 
 [[tools.hk]]
 version = "2.16.0"
