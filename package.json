@@ -30,7 +30,7 @@
     "@eslint/js": "10.0.1",
     "@lucide/svelte": "1.91.0",
     "@sveltejs/adapter-static": "4.0.1",
-    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/kit": "3.5.3",
     "@sveltejs/load-config": "0.2.4",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
