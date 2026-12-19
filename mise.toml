@@ -1,6 +1,6 @@
 [tools]
 hk = { version = "2.16.0", workflow = "release.yml" }
-pkl = "0.33.1"
+pkl = "0.33.2"
 jactionlint = { version = "v2.7.2", workflow = "release.yaml" }
 node = "26.13.0"
 pnpm = "12.29.0"
